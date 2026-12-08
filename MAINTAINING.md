@@ -15,7 +15,7 @@ made cheap.
 
 Requirements: JDK 25. The server API (`com.hypixel.hytale:Server`) comes from `https://maven.hytale.com/release` (and
 `/pre-release`); its version is `serverVersion` in `gradle.properties`. The manifest's `ServerVersion` range is
-written out in `src/main/resources/manifest.json` (the whole 0.7 line, pre-releases included) and does not follow
+written out in `src/main/resources/manifest.json` (the whole 0.8 line, pre-releases included) and does not follow
 `serverVersion`. Override the API version for a trial build with
 `./gradlew build -PserverVersion=<version>`. The published versions are listed in
 `https://maven.hytale.com/release/com/hypixel/hytale/Server/maven-metadata.xml`.

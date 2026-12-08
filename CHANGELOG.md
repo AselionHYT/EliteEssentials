@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.11-aselion.3-pre0.8.0 - 2026-12-08
+
+Pre-release build for the Hytale 0.8 line, built against server `0.8.0-pre.8` (`ServerVersion`
+`>=0.8.0 <0.9.0 || >=0.8.0-pre.1 <0.9.0`). No longer loads on 0.7.
+
+### Changed
+* **Hytale 0.8 API** - spawn protection's block interaction passes the new `ChunkGrid` through; vanish map hiding
+  reads the map tracker from `PlayerRef`; tab list entries pass the new `nameColor` as the engine default
+
 ## 2.0.11-aselion.2 - 2026-10-18
 
 Built against the released Hytale server `0.7.0` (`ServerVersion` `>=0.7.0 <0.8.0 || >=0.7.0-pre.1 <0.8.0`).
