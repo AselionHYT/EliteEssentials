@@ -389,7 +389,8 @@ public class AfkService {
                 targetPlayer.getWorldUuid(),
                 0,
                 false,
-                null
+                null,
+                null // nameColor (0.8): engine default
             );
             AddToServerPlayerList addPacket = new AddToServerPlayerList(new ServerPlayerListPlayer[] { listPlayer });
             

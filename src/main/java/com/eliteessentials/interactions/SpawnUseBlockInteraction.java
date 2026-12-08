@@ -1,5 +1,6 @@
 package com.eliteessentials.interactions;
 
+import com.eliteessentials.util.WorldBlocks;
 import com.eliteessentials.EliteEssentials;
 import com.eliteessentials.services.SpawnProtectionService;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -17,6 +18,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.cli
 import com.hypixel.hytale.server.core.modules.interaction.BlockHarvestUtils;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import java.util.Locale;
@@ -44,11 +46,11 @@ public class SpawnUseBlockInteraction extends UseBlockInteraction {
     @Override
     protected void interactWithBlock(World world, CommandBuffer<EntityStore> commandBuffer,
                                      InteractionType type, InteractionContext context,
-                                     ItemStack itemInHand, Vector3i targetBlock,
-                                     CooldownHandler cooldownHandler) {
+                                     ItemStack itemInHand, ChunkGrid chunkGrid,
+                                     Vector3i targetBlock, CooldownHandler cooldownHandler) {
         // Primary/Secondary (left/right click) always pass through
         if (type == InteractionType.Primary || type == InteractionType.Secondary) {
-            super.interactWithBlock(world, commandBuffer, type, context, itemInHand, targetBlock, cooldownHandler);
+            super.interactWithBlock(world, commandBuffer, type, context, itemInHand, chunkGrid, targetBlock, cooldownHandler);
             return;
         }
 
@@ -57,16 +59,16 @@ public class SpawnUseBlockInteraction extends UseBlockInteraction {
             return; // Block - don't call super, so the pickup/interaction never happens
         }
 
-        super.interactWithBlock(world, commandBuffer, type, context, itemInHand, targetBlock, cooldownHandler);
+        super.interactWithBlock(world, commandBuffer, type, context, itemInHand, chunkGrid, targetBlock, cooldownHandler);
     }
 
     @Override
     protected void simulateInteractWithBlock(InteractionType type, InteractionContext context,
                                              ItemStack itemInHand, World world,
-                                             Vector3i targetBlock) {
+                                             ChunkGrid chunkGrid, Vector3i targetBlock) {
         // Primary/Secondary always pass through
         if (type == InteractionType.Primary || type == InteractionType.Secondary) {
-            super.simulateInteractWithBlock(type, context, itemInHand, world, targetBlock);
+            super.simulateInteractWithBlock(type, context, itemInHand, world, chunkGrid, targetBlock);
             return;
         }
 
@@ -75,7 +77,7 @@ public class SpawnUseBlockInteraction extends UseBlockInteraction {
             return;
         }
 
-        super.simulateInteractWithBlock(type, context, itemInHand, world, targetBlock);
+        super.simulateInteractWithBlock(type, context, itemInHand, world, chunkGrid, targetBlock);
     }
 
     /**
@@ -134,7 +136,7 @@ public class SpawnUseBlockInteraction extends UseBlockInteraction {
      * or toggle states, rather than being "picked up" into inventory.
      */
     private boolean isFunctionalBlock(World world, Vector3i targetBlock) {
-        var blockType = world.getBlockType(targetBlock);
+        var blockType = WorldBlocks.blockType(world, targetBlock);
         if (blockType == null) return false;
         String blockName = blockType.getId().toLowerCase(Locale.ROOT);
         return blockName.contains("chest") ||
@@ -161,7 +163,7 @@ public class SpawnUseBlockInteraction extends UseBlockInteraction {
      * pickup protection messages since they can't be picked up anyway.
      */
     private boolean isHarvestableBlock(World world, Vector3i targetBlock) {
-        var blockType = world.getBlockType(targetBlock);
+        var blockType = WorldBlocks.blockType(world, targetBlock);
         return BlockHarvestUtils.shouldPickupByInteraction(blockType);
     }
 }
