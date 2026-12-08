@@ -269,8 +269,9 @@ public class VanishService {
                     }
                 }
             }
-            if (!config.vanish.hideFromMap) return;
-            WorldMapTracker tracker = player.getWorldMapTracker();
+            if (!config.vanish.hideFromMap || playerRef == null) return;
+            // 0.8: the map tracker moved from Player to PlayerRef.
+            WorldMapTracker tracker = playerRef.getWorldMapTracker();
             if (tracker != null) {
                 tracker.setPlayerMapFilter(pRef -> vanishedPlayers.contains(pRef.getUuid()));
             }
@@ -314,9 +315,9 @@ public class VanishService {
             PlayerStoreRef psr = entry.getValue();
             if (psr.ref == null || !psr.ref.isValid()) continue;
             try {
-                Player player = psr.store.getComponent(psr.ref, Player.getComponentType());
-                if (player == null) continue;
-                WorldMapTracker tracker = player.getWorldMapTracker();
+                PlayerRef ownerRef = psr.store.getComponent(psr.ref, PlayerRef.getComponentType());
+                if (ownerRef == null) continue;
+                WorldMapTracker tracker = ownerRef.getWorldMapTracker();
                 if (tracker != null) {
                     tracker.setPlayerMapFilter(playerRef -> vanishedPlayers.contains(playerRef.getUuid()));
                 }
@@ -380,7 +381,8 @@ public class VanishService {
                     targetPlayer.getWorldUuid(),
                     0,
                     false,
-                    null
+                    null,
+                    null // nameColor (0.8): engine default
                 );
                 AddToServerPlayerList addPacket = new AddToServerPlayerList(new ServerPlayerListPlayer[] { listPlayer });
                 for (PlayerRef player : universe.getPlayers()) {
@@ -442,7 +444,8 @@ public class VanishService {
                             targetPlayer.getWorldUuid(),
                             0,
                             false,
-                            null
+                            null,
+                            null // nameColor (0.8): engine default
                         );
                         AddToServerPlayerList packet = new AddToServerPlayerList(new ServerPlayerListPlayer[] { listPlayer });
                         player.getPacketHandler().write(packet);

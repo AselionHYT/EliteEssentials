@@ -118,7 +118,8 @@ public class TabListService {
                 targetPlayer.getWorldUuid(),
                 0,
                 false,
-                null
+                null,
+                null // nameColor (0.8): engine default
             );
             AddToServerPlayerList addPacket = new AddToServerPlayerList(new ServerPlayerListPlayer[] { listPlayer });
 
@@ -180,7 +181,8 @@ public class TabListService {
                     online.getWorldUuid(),
                     0,
                     false,
-                    null
+                    null,
+                    null // nameColor (0.8): engine default
                 );
                 AddToServerPlayerList addPacket = new AddToServerPlayerList(new ServerPlayerListPlayer[]{listPlayer});
                 joiningPlayer.getPacketHandler().write(removePacket);
